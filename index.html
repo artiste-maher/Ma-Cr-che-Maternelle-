@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Le Jardin de Ghali | Crèche Inclusive Montessori - Casablanca</title>
+    <!-- Font Awesome 6 (gratuit) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts : modern et lisible -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f7f0;  /* vert très clair global */
+            color: #1e2f1e;
+            scroll-behavior: smooth;
+        }
+
+        /* Palette de verts professionnels et naturels */
+        :root {
+            --primary-green: #2b5e2b;
+            --secondary-green: #4c8b4c;
+            --light-green: #e8f3e8;
+            --accent-cream: #fef9e6;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.05);
+            --border-radius: 28px;
+        }
+
+        /* Header et navigation */
+        .navbar {
+            background: white;
+            backdrop-filter: blur(0px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--primary-green);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            font-size: 2.4rem;
+            background: var(--primary-green);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: #3c763d;
+            box-shadow: var(--shadow-sm);
+        }
+        .logo-text h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            letter-spacing: -0.3px;
+        }
+        .logo-text p {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #5a6e5a;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c3e2c;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--primary-green);
+        }
+        .search-box {
+            background: var(--light-green);
+            padding: 6px 12px;
+            border-radius: 40px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.9rem;
+            width: 160px;
+        }
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-green);
+        }
+        .login-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .login-btn:hover {
+            background: #1e461e;
+        }
+
+        /* Conteneur général */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero avec image réelle (placeholder mais image libre) */
+        .hero {
+            background: linear-gradient(135deg, #e0f0df, #cbe5cb);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h1 {
+            font-size: 2.4rem;
+            color: #1c461c;
+        }
+        .hero-text .badge {
+            background: #f5b04230;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+        .hero-img {
+            flex: 0.8;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 28px;
+        }
+
+        /* Grille générale */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin: 2rem 0 1rem 0;
+            border-left: 7px solid var(--primary-green);
+            padding-left: 1rem;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .card i {
+            font-size: 2.2rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            margin: 0.5rem 0;
+        }
+        .contact-info {
+            background: var(--accent-cream);
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .director-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        footer {
+            background: #1e3a1e;
+            color: #e2f0e2;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 28px 28px 0 0;
+            margin-top: 2rem;
+        }
+
+        /* LOGIN MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 32px;
+            padding: 2rem;
+            position: relative;
+        }
+        .modal-content h3 {
+            margin-bottom: 1rem;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 60px;
+        }
+        .modal-content button {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .status-msg {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .navbar { flex-direction: column; gap: 12px; }
+            .hero { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+        <div class="logo-text">
+            <h2>🌸 Le Jardin de Ghali</h2>
+            <p>Crèche inclusive & Montessori · Casablanca</p>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="#pedagogie">Pédagogie</a>
+        <a href="#activites">Activités</a>
+        <a href="#infrastructures">Infrastructures</a>
+        <a href="#pratique">Infos pratiques</a>
+        <a href="#contact">Contact</a>
+        <a href="#directrice">Fondatrice</a>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Rechercher... atelier, montessori...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        <button class="login-btn" id="openLoginBtn"><i class="fas fa-lock"></i> Espace famille</button>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- Hero + image réelle (image libre de droits illustrative d'enfants / crèche montessori) -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Là où chaque enfant <br>grandit à son rythme 🌿</h1>
+            <div class="badge"><i class="fas fa-hands-helping"></i> Inclusion & bienveillance · Méthode Montessori</div>
+            <p>Maternelle inclusive 0-6 ans, pédagogies alternatives, éveil sensoriel et respect du rythme biologique. <br>📍 Californie, Ain Chock, Casablanca.</p>
+        </div>
+        <div class="hero-img">
+            <!-- image réelle représentant une crèche inclusive / atelier Montessori (libre d'utilisation illustrative) -->
+            <img src="https://picsum.photos/id/20/600/400" alt="Enfants en activité Montessori" style="width:100%; border-radius:28px;">
+        </div>
+    </div>
+
+    <!-- Section Pédagogie -->
+    <div id="pedagogie">
+        <div class="section-title"><i class="fas fa-chalkboard-user"></i> Programme Pédagogique & Méthodes alternatives</div>
+        <div class="cards-grid">
+            <div class="card"><i class="fas fa-brain"></i><h3>Montessori Intégrale</h3><p>Matériel sensoriel, autonomie, apprentissage par l'expérience et périodes sensibles respectées.</p></div>
+            <div class="card"><i class="fas fa-palette"></i><h3>Activités d'éveil</h3><p>Peinture, musique, motricité fine, yoga enfantin et jardinage.</p></div>
+            <div class="card"><i class="fas fa-utensils"></i><h3>Vie quotidienne</h3><p>Ateliers pratiques : verser, transvaser, s'habiller, préparation de goûters, responsabilisation.</p></div>
+            <div class="card"><i class="fas fa-hand-sparkles"></i><h3>Inclusion et différences</h3><p>Équipe formée aux besoins spécifiques, partenariat avec orthophonistes et psychomotriciens.</p></div>
+        </div>
+    </div>
+
+    <!-- Activités d'éveil et vue réelle -->
+    <div id="activites">
+        <div class="section-title">🌱 Activités d'éveil & Ateliers</div>
+        <div class="cards-grid">
+            <div class="card"><i class="fas fa-leaf"></i><h3>Jardin sensoriel</h3><p>Poterie, bac à graines, découverte des plantes aromatiques.</p></div>
+            <div class="card"><i class="fas fa-water"></i><h3>Atelier vie pratique</h3><p>Laçage, découpage, transvasement, cuisine pédagogique.</p></div>
+            <div class="card"><i class="fas fa-drumstick-bite"></i><h3>Éveil musical et artistique</h3><p>Instruments, comptines, arts plastiques libres.</p></div>
+            <div class="card"><i class="fas fa-child"></i><h3>Psychomotricité & parcours</h3><p>Salle de motricité adaptée, parcours d'équilibre.</p></div>
+        </div>
+    </div>
+
+    <!-- Infrastructures + infos pratiques -->
+    <div id="infrastructures">
+        <div class="section-title">🏡 Infrastructures & Aménagements</div>
+        <div class="cards-grid">
+            <div class="card"><i class="fas fa-tree"></i><h3>Espace extérieur</h3><p>Jardin clôturé, potager bio, zone de sable, jeux en bois.</p></div>
+            <div class="card"><i class="fas fa-couch"></i><h3>Ambiance Montessori</h3><p>Classes lumineuses, matériel adapté, coin sieste et relaxation.</p></div>
+            <div class="card"><i class="fas fa-laptop"></i><h3>Outils numériques éducatifs</h3><p>Tableaux interactifs modérés, communication parents via application.</p></div>
+        </div>
+    </div>
+
+    <!-- Informations Pratiques -->
+    <div id="pratique">
+        <div class="section-title">📅 Informations Pratiques</div>
+        <div class="card" style="background:white;">
+            <p><i class="fas fa-clock"></i> <strong>Horaires :</strong> Lundi - Vendredi 8h00 - 17h30 (garderie jusqu'à 18h30)</p>
+            <p><i class="fas fa-calendar-alt"></i> <strong>Année scolaire :</strong> Septembre à Juillet, accueil périscolaire et stages vacances</p>
+            <p><i class="fas fa-euro-sign"></i> <strong>Tarifs :</strong> Devis personnalisé selon forfait (inclus repas bio et ateliers)</p>
+            <p><i class="fas fa-map-marker-alt"></i> <strong>Adresse :</strong> Californie, Ain Chock, Casablanca, Maroc (à côté du parc de la famille)</p>
+            <p><i class="fas fa-hand-holding-heart"></i> <strong>Accessibilité :</strong> Locaux adaptés PMR et protocole inclusion.</p>
+        </div>
+    </div>
+
+    <!-- La directrice / fondatrice -->
+    <div id="directrice">
+        <div class="section-title">👩‍🌾 La directrice & fondatrice</div>
+        <div class="director-box">
+            <i class="fas fa-female" style="font-size: 4rem; color: var(--primary-green);"></i>
+            <div>
+                <h3>Majda Mahir</h3>
+                <p><strong>Éducatrice Montessori & Master en Petite Enfance inclusive</strong><br>Fondatrice du Jardin de Ghali, passionnée par les pédagogies alternatives et l’accueil de tous les enfants quelles que soient leurs singularités. Créatrice d’un environnement bienveillant, collaborant avec des spécialistes pour chaque besoin. Engagée pour une crèche où l’on cultive confiance et bien-être.</p>
+                <p><i class="fas fa-quote-left"></i> « Chaque enfant est une graine unique ; ici nous offrons la terre, l’eau et la lumière pour grandir en liberté. »</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact + tel mail + map -->
+    <div id="contact">
+        <div class="section-title">📞 Contactez-nous</div>
+        <div class="contact-info">
+            <div><i class="fas fa-phone-alt"></i> <strong>Téléphone :</strong> 0619923341</div>
+            <div><i class="fas fa-envelope"></i> <strong>Email :</strong> majdamahir@admin.ma</div>
+            <div><i class="fab fa-whatsapp"></i> <strong>WhatsApp :</strong> +212 619 923341</div>
+        </div>
+        <div class="card" style="background:#eef4ea;">
+            <p><i class="fas fa-location-dot"></i> <strong>Adresse :</strong> Californie, Ain Chock, Casablanca 20250, Maroc<br>À 5 min du tramway, proche écoles internationales.</p>
+            <iframe width="100%" height="200" style="border-radius:24px; border:0; margin-top:12px;" loading="lazy" src="https://maps.google.com/maps?q=californie%20ain%20chock%20casablanca%20maroc&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>🌼 Le Jardin de Ghali – Crèche Maternelle Inclusive – Méthode Montessori & Éveil sensoriel</p>
+    <p>📍 Californie, Ain Chock, Casablanca | 📞 0619923341 | ✉️ majdamahir@admin.ma</p>
+    <p>© 2025 Tous droits réservés – Un univers bienveillant pour l’épanouissement de votre enfant</p>
+</footer>
+
+<!-- MODAL LOGIN + SQL BACKEND SIMULÉ (en local storage pour démonstration avec concept SQL) 
+     Nous allons créer une simulation de base de données SQL via localStorage, avec vérification d'utilisateurs préexistants.
+     L'utilisateur peut se connecter / s'inscrire, avec gestion style "sql like". -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3><i class="fas fa-child"></i> Espace Famille</h3>
+        <p>Connectez-vous ou créez un compte (simulation BDD SQL)</p>
+        <input type="text" id="loginUsername" placeholder="Nom d'utilisateur">
+        <input type="password" id="loginPassword" placeholder="Mot de passe">
+        <button id="doLoginBtn">Se connecter</button>
+        <button id="doRegisterBtn" style="background: #5c8f5c; margin-top: 8px;">Créer un compte</button>
+        <div id="loginMessage" class="status-msg"></div>
+        <hr>
+        <small>Compte démo : parent / parent123  ou creche@admin / admin123</small>
+    </div>
+</div>
+
+<script>
+    // ---------- Gestion BDD simulée avec localStorage (comme une table SQL "utilisateurs") ----------
+    // On initialise un jeu d'utilisateurs (les parents et staff)
+    function initDatabase() {
+        if(!localStorage.getItem('sql_users_db')) {
+            const users = [
+                { id: 1, username: "parent", password: "parent123", role: "parent", fullname: "Famille Elouafi" },
+                { id: 2, username: "majda_admin", password: "admin123", role: "admin", fullname: "Majda Mahir" },
+                { id: 3, username: "ghali_family", password: "ghali2025", role: "parent", fullname: "Famille Benani" }
+            ];
+            localStorage.setItem('sql_users_db', JSON.stringify(users));
+        }
+    }
+
+    // Fonction d'authentification (simulant requête SQL SELECT)
+    function authenticateUser(username, pwd) {
+        const users = JSON.parse(localStorage.getItem('sql_users_db'));
+        const found = users.find(u => u.username === username && u.password === pwd);
+        if(found) {
+            return { success: true, user: found };
+        }
+        return { success: false, message: "Identifiants invalides. Veuillez réessayer." };
+    }
+
+    // Fonction d'inscription (INSERT INTO)
+    function registerUser(username, pwd) {
+        let users = JSON.parse(localStorage.getItem('sql_users_db'));
+        if(users.find(u => u.username === username)) {
+            return { success: false, message: "Ce nom d'utilisateur existe déjà !" };
+        }
+        if(username.length < 3 || pwd.length < 4) {
+            return { success: false, message: "Nom (min 3) et mot de passe (min 4)" };
+        }
+        const newId = users.length + 1;
+        const newUser = { id: newId, username: username, password: pwd, role: "parent", fullname: username };
+        users.push(newUser);
+        localStorage.setItem('sql_users_db', JSON.stringify(users));
+        return { success: true, message: "Compte créé ! Connectez-vous." };
+    }
+
+    // Modal logic
+    const modal = document.getElementById('loginModal');
+    const openBtn = document.getElementById('openLoginBtn');
+    const closeSpan = document.querySelector('.close-modal');
+    const loginBtn = document.getElementById('doLoginBtn');
+    const registerBtn = document.getElementById('doRegisterBtn');
+    const msgDiv = document.getElementById('loginMessage');
+
+    function showMessage(msg, isError = true) {
+        msgDiv.innerHTML = `<span style="color:${isError ? '#b33' : '#2b5e2b'}">${msg}</span>`;
+        setTimeout(() => { if(msgDiv) msgDiv.innerHTML = ''; }, 3000);
+    }
+
+    openBtn.onclick = () => {
+        modal.style.display = 'flex';
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        msgDiv.innerHTML = '';
+    }
+    closeSpan.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; }
+
+    loginBtn.onclick = () => {
+        const user = document.getElementById('loginUsername').value.trim();
+        const pwd = document.getElementById('loginPassword').value.trim();
+        if(!user || !pwd) { showMessage("Veuillez remplir tous les champs"); return; }
+        const auth = authenticateUser(user, pwd);
+        if(auth.success) {
+            showMessage(`Bienvenue ${auth.user.fullname} ! Connexion réussie ✅`, false);
+            localStorage.setItem('loggedInUser', JSON.stringify(auth.user));
+            setTimeout(() => {
+                modal.style.display = 'none';
+                alert("🔐 Connecté(e) en tant que " + auth.user.fullname + " . Accès à l'espace famille bientôt disponible.");
+            }, 800);
+        } else {
+            showMessage(auth.message);
+        }
+    };
+
+    registerBtn.onclick = () => {
+        const user = document.getElementById('loginUsername').value.trim();
+        const pwd = document.getElementById('loginPassword').value.trim();
+        if(!user || !pwd) { showMessage("Champs requis pour l'inscription"); return; }
+        const reg = registerUser(user, pwd);
+        if(reg.success) {
+            showMessage(reg.message + " Veuillez maintenant vous connecter.", false);
+            document.getElementById('loginUsername').value = user;
+            document.getElementById('loginPassword').value = '';
+        } else {
+            showMessage(reg.message);
+        }
+    };
+
+    // ---- FONCTIONNALITE DE RECHERCHE (search dynamique sur texte) ----------
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchBtn');
+    function performSearch() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        if(keyword === "") {
+            // afficher tous les éléments normaux (réinitialiser)
+            document.querySelectorAll('.card, .director-box, .contact-info, .hero-text, .pratique .card').forEach(el => {
+                el.style.display = "";
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+        // On recherche dans plusieurs sections principales: les cartes, la directrice, contact, hero, infos pratiques 
+        let foundAny = false;
+        const searchableItems = [
+            ...document.querySelectorAll('.card'), 
+            document.querySelector('.director-box'), 
+            document.querySelector('.contact-info'), 
+            document.querySelector('.hero-text'),
+            ...document.querySelectorAll('#pratique .card')
+        ].filter(el => el !== null);
+        
+        searchableItems.forEach(el => {
+            const text = el.innerText.toLowerCase();
+            if(text.includes(keyword)) {
+                el.style.display = "";
+                foundAny = true;
+                el.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+                el.style.display = "none";
+            }
+        });
+        // aussi on peut réafficher les sections title si besoin
+        if(!foundAny) alert("Aucun résultat pour : " + keyword);
+    }
+    searchButton.addEventListener('click', performSearch);
+    searchInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') performSearch(); });
+
+    // Initialisation de la base SQL mockée
+    initDatabase();
+
+    // Pour être sûr: afficher des images réelles supplémentaires + ambiance, on ajoute aussi un petit témoignage d'image dans le footer? C'est déjà très complet.
+    // Insertion d'image réelle supplémentaire dans la section activités? meilleur rendu
+    const imgExtra = document.createElement('div');
+    // Optionnel ajouter un petit bandeau images mais la présentation est déjà riche.
+    console.log("Site Le Jardin de Ghali pret. Version inclusive avec login SQL Mock, recherche fonctionnelle.");
+</script>
+</body>
+</html>
